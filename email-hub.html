@@ -1907,6 +1907,263 @@
             display: inline-block;
         }
 
+        /* Bulk Emailer Sub-page Styles */
+        .bulk-grid {
+            display: grid;
+            grid-template-columns: 440px 1fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1120px) {
+            .bulk-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .bulk-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .bulk-panel-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.875rem;
+        }
+
+        .bulk-dropzone {
+            border: 2px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            background: var(--bg-subtle);
+            padding: 1.1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 0.75rem;
+        }
+
+        .bulk-dropzone:hover,
+        .bulk-dropzone.drag-over {
+            border-color: var(--brand-primary);
+            background: var(--brand-subtle);
+        }
+
+        .bulk-dropzone-icon {
+            font-size: 1.65rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .bulk-dropzone-text {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .bulk-dropzone-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .bulk-paste-area {
+            width: 100%;
+            min-height: 92px;
+            padding: 0.65rem 0.75rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-page);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .bulk-paste-area:focus {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px var(--brand-subtle);
+        }
+
+        .bulk-queue-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin: 0.65rem 0 0.85rem 0;
+        }
+
+        .bulk-parse-banner {
+            font-size: 0.75rem;
+            padding: 0.45rem 0.7rem;
+            border-radius: var(--radius-sm);
+            background: var(--info-subtle);
+            border: 1px solid var(--info-border);
+            color: var(--info-text);
+            margin-bottom: 0.75rem;
+            display: none;
+        }
+
+        .bulk-queue-wrap {
+            max-height: 340px;
+            overflow-y: auto;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+        }
+
+        .bulk-queue-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.775rem;
+        }
+
+        .bulk-queue-table th {
+            position: sticky;
+            top: 0;
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            font-weight: 700;
+            text-align: left;
+            padding: 0.5rem 0.6rem;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 1px solid var(--border-subtle);
+            z-index: 2;
+        }
+
+        .bulk-queue-table td {
+            padding: 0.45rem 0.6rem;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: middle;
+        }
+
+        .bulk-name-input {
+            width: 100%;
+            min-width: 85px;
+            padding: 3px 6px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-main);
+            font-size: 0.75rem;
+            font-family: var(--font-main);
+        }
+
+        .bulk-name-input:hover,
+        .bulk-name-input:focus {
+            border-color: var(--border-strong);
+            background: var(--bg-page);
+            outline: none;
+        }
+
+        .bulk-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+        }
+
+        .bulk-status-pending {
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .bulk-status-sending {
+            background: var(--info-subtle);
+            color: var(--info-text);
+            border: 1px solid var(--info-border);
+        }
+
+        .bulk-status-sent {
+            background: var(--success-subtle);
+            color: var(--success-text);
+            border: 1px solid var(--success-border);
+        }
+
+        .bulk-status-failed {
+            background: var(--danger-subtle);
+            color: var(--danger-text);
+            border: 1px solid var(--danger-border);
+        }
+
+        .bulk-preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1rem;
+        }
+
+        .bulk-progress-card {
+            margin-top: 1.25rem;
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--brand-border);
+            box-shadow: var(--shadow-sm);
+            display: none;
+        }
+
+        .bulk-progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            border-radius: var(--radius-pill);
+            background: var(--bg-subtle);
+            overflow: hidden;
+            margin: 0.65rem 0;
+        }
+
+        .bulk-progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--brand-gradient);
+            transition: width 0.25s ease;
+        }
+
+        .bulk-campaigns-section {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .bulk-var-chip {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--brand-subtle);
+            color: var(--brand-primary);
+            border: 1px solid var(--brand-border);
+            cursor: pointer;
+            transition: transform 0.12s;
+        }
+
+        .bulk-var-chip:hover {
+            transform: translateY(-1px);
+        }
+
+        .bulk-modal-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 0.6rem;
+        }
+
     </style>
 </head>
 <body>
@@ -1960,6 +2217,9 @@
                 </button>
                 <button class="hub-view-tab" id="viewTabAudit" onclick="switchHubView('audit')">
                     <span>📊</span> Live Platform Audit Feed <span class="tab-badge pulse" id="auditFeedTotalBadge">0</span>
+                </button>
+                <button class="hub-view-tab" id="viewTabBulk" onclick="switchHubView('bulk')">
+                    <span>📨</span> Bulk Emailer <span class="tab-badge" id="bulkQueueCountBadge">0</span>
                 </button>
             </div>
             <div class="hub-actions-bar">
@@ -2353,6 +2613,223 @@
             </div>
         </section>
 
+        <!-- View 4: Bulk Emailer Sub-page -->
+        <section class="glass-card hub-view-fullwidth" id="hubViewBulk" style="display: none;">
+            <div class="view-header-row">
+                <div>
+                    <h2 class="view-title">📨 Bulk Emailer &mdash; Pro X Intro &amp; Outreach</h2>
+                    <p class="view-desc">Drop or paste email lists, customize your Pro X introduction template, dispatch in bulk via Google Workspace, and inspect per-recipient delivery status &amp; sent content.</p>
+                </div>
+                <div class="view-actions-wrap" style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                    <button class="btn-outline-subtle" id="btnBulkTestSend" onclick="sendBulkTestToMe()">
+                        <span>🧪</span> Send Test to Me
+                    </button>
+                    <button class="btn-dispatch-primary" id="btnBulkSendAll" onclick="openBulkConfirmModal()">
+                        <span>🚀</span> Send Bulk Campaign (<span id="bulkSendBtnCount">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <div class="bulk-grid">
+                <!-- Left: Drop / Paste Emails & Recipient Queue -->
+                <div class="bulk-panel">
+                    <div class="bulk-panel-title">
+                        <span>1. Drop or Paste Emails</span>
+                        <span class="dir-count-pill" id="bulkQueueBadge">0 queued</span>
+                    </div>
+
+                    <!-- Drag & Drop Zone -->
+                    <div class="bulk-dropzone" id="bulkDropzone" onclick="document.getElementById('bulkFileInput').click()">
+                        <input type="file" id="bulkFileInput" accept=".csv,.txt" style="display: none;" onchange="handleBulkFileSelect(event)">
+                        <div class="bulk-dropzone-icon">📥</div>
+                        <div class="bulk-dropzone-text">Drop CSV / TXT file here or click to browse</div>
+                        <div class="bulk-dropzone-sub">Supports plain emails, <code>Name &lt;email&gt;</code>, or CSV <code>email,name</code></div>
+                    </div>
+
+                    <!-- Paste Box -->
+                    <textarea id="bulkPasteInput" class="bulk-paste-area" placeholder="Or paste emails here (comma, space, or newline separated):&#10;alex@example.com&#10;Priya Sharma &lt;priya@studio.in&gt;&#10;rahul@domain.com, Rahul"></textarea>
+
+                    <div class="bulk-queue-toolbar">
+                        <button class="btn-outline-subtle" style="background: var(--brand-subtle); color: var(--brand-primary); border-color: var(--brand-border); font-weight: 700;" onclick="addPastedEmailsToQueue()">
+                            ➕ Add to Queue
+                        </button>
+                        <button class="btn-outline-subtle" onclick="importDirectoryToBulk('users')" title="Import all Customer emails from directory">
+                            👥 + Users
+                        </button>
+                        <button class="btn-outline-subtle" onclick="importDirectoryToBulk('providers')" title="Import all Provider emails from directory">
+                            👔 + Providers
+                        </button>
+                        <button class="btn-outline-subtle" style="color: var(--danger-text);" onclick="clearBulkQueue()">
+                            🗑️ Clear
+                        </button>
+                    </div>
+
+                    <div id="bulkParseBanner" class="bulk-parse-banner"></div>
+
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem;">
+                        <label style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;">Fallback <code>{{firstName}}</code>:</label>
+                        <input type="text" id="bulkFallbackName" class="hub-input" style="max-width: 150px; padding: 0.32rem 0.6rem; font-size: 0.76rem;" value="there" oninput="syncBulkPreview()">
+                    </div>
+
+                    <!-- Queued Recipients Table -->
+                    <div class="bulk-queue-wrap">
+                        <table class="bulk-queue-table">
+                            <thead>
+                                <tr>
+                                    <th>Email</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th style="width: 34px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="bulkQueueTableBody">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; padding: 28px 12px; color: var(--text-faint);">
+                                        No emails queued yet. Drop a file or paste emails above.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right: Customize Template & Live Preview -->
+                <div class="bulk-panel">
+                    <div class="bulk-panel-title">
+                        <span>2. Customize Pro X Template</span>
+                        <div class="dir-tabs" style="margin: 0; padding: 3px;">
+                            <button class="dir-tab-btn active" id="bulkModeEditBtn" onclick="switchBulkEditorMode('edit')" style="padding: 4px 12px; font-size: 0.75rem;">
+                                ✍️ Edit
+                            </button>
+                            <button class="dir-tab-btn" id="bulkModePreviewBtn" onclick="switchBulkEditorMode('preview')" style="padding: 4px 12px; font-size: 0.75rem;">
+                                👁️ Live Preview
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Presets -->
+                    <div class="bulk-preset-row">
+                        <button class="pill-filter active" id="bulkPreset_intro_users" onclick="selectBulkPreset('intro_users')">🚀 Intro to Pro X (New Users)</button>
+                        <button class="pill-filter" id="bulkPreset_intro_providers" onclick="selectBulkPreset('intro_providers')">📸 Intro to Pro X (Creators)</button>
+                        <button class="pill-filter" id="bulkPreset_launch_promo" onclick="selectBulkPreset('launch_promo')">🎁 Launch Invite + Promo</button>
+                        <button class="pill-filter" id="bulkPreset_custom" onclick="selectBulkPreset('custom')">✨ Blank Custom</button>
+                    </div>
+
+                    <!-- Editor Form -->
+                    <div id="bulkEditorForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 0.75rem;">Campaign Name (Internal)</label>
+                                <input type="text" id="bulkCampaignName" class="hub-input" placeholder="e.g. New Users Intro - Batch 1">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 0.75rem;">Top Badge Pill (Optional)</label>
+                                <input type="text" id="bulkBadgeInput" class="hub-input" placeholder="e.g. WELCOME TO PRO X" oninput="syncBulkPreview()">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0.75rem;">
+                            <label class="form-label" style="font-size: 0.75rem;">Email Subject Line</label>
+                            <input type="text" id="bulkSubjectInput" class="hub-input" placeholder="Welcome to Pro X! Discover India's Top Creative Talent 🚀" oninput="syncBulkPreview()">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0.75rem;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.35rem;">
+                                <label class="form-label" style="font-size: 0.75rem; margin-bottom: 0;">Message Body (HTML supported)</label>
+                                <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                                    <span class="bulk-var-chip" onclick="insertBulkVar('{{firstName}}')">{{firstName}}</span>
+                                    <span class="bulk-var-chip" onclick="insertBulkVar('{{fullName}}')">{{fullName}}</span>
+                                    <span class="bulk-var-chip" onclick="insertBulkVar('{{email}}')">{{email}}</span>
+                                    <span class="bulk-var-chip" onclick="insertBulkVar('{{promoCode}}')">{{promoCode}}</span>
+                                    <span class="bulk-var-chip" onclick="insertBulkVar('{{loginUrl}}')">{{loginUrl}}</span>
+                                </div>
+                            </div>
+                            <textarea id="bulkMessageInput" class="hub-textarea" style="min-height: 220px; font-family: var(--font-mono); font-size: 0.78rem;" oninput="syncBulkPreview()"></textarea>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 0.75rem;">Promo Box (Optional)</label>
+                                <input type="text" id="bulkPromoInput" class="hub-input" placeholder="Leave empty to hide" oninput="syncBulkPreview()">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 0.75rem;">CTA Button Text</label>
+                                <input type="text" id="bulkCtaTextInput" class="hub-input" placeholder="e.g. Explore Pro X →" oninput="syncBulkPreview()">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 0.75rem;">CTA Link URL</label>
+                                <input type="text" id="bulkCtaLinkInput" class="hub-input" placeholder="https://prox.co.in" oninput="syncBulkPreview()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Preview Pane -->
+                    <div id="bulkPreviewPane" style="display: none;">
+                        <div style="padding: 0.55rem 0.85rem; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm) var(--radius-sm) 0 0; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center;">
+                            <span><b>Subject:</b> <span id="bulkMockupSubject">-</span></span>
+                            <span style="color: var(--text-muted); font-size: 0.72rem;" id="bulkPreviewSampleMeta">Previewing as sample user</span>
+                        </div>
+                        <iframe id="bulkPreviewIframe" style="width: 100%; height: 470px; border: 1px solid var(--border-subtle); border-top: none; border-radius: 0 0 var(--radius-sm) var(--radius-sm); background: #f1f5f9;"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Dispatch Progress Card -->
+            <div class="bulk-progress-card" id="bulkProgressCard">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                    <div>
+                        <strong id="bulkProgressTitle" style="font-size: 0.9rem;">Dispatching Bulk Campaign...</strong>
+                        <div style="font-size: 0.76rem; color: var(--text-muted);" id="bulkProgressSubtitle">Preparing emails...</div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <span class="bulk-status-pill bulk-status-sent" id="bulkProgSentPill">✅ 0 Sent</span>
+                        <span class="bulk-status-pill bulk-status-failed" id="bulkProgFailedPill">❌ 0 Failed</span>
+                        <button class="btn-outline-subtle" id="btnBulkCancel" onclick="cancelBulkDispatch()" style="display: none; color: var(--danger-text);">⏹️ Stop</button>
+                        <button class="btn-outline-subtle" id="btnBulkRetryFailed" onclick="retryFailedInQueue()" style="display: none;">🔄 Retry Failed</button>
+                    </div>
+                </div>
+                <div class="bulk-progress-bar-bg">
+                    <div class="bulk-progress-bar-fill" id="bulkProgressBarFill"></div>
+                </div>
+            </div>
+
+            <!-- Section 3: Past Bulk Campaigns & Delivery Status -->
+            <div class="bulk-campaigns-section">
+                <div class="view-header-row" style="margin-bottom: 0.85rem;">
+                    <div>
+                        <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 2px;">📋 Sent Bulk Campaigns &amp; Delivery Status</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Track whether each email was sent or failed, and inspect the exact email content that was delivered.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <input type="text" id="bulkHistorySearch" class="dir-search-input" style="max-width: 240px; padding: 0.4rem 0.75rem;" placeholder="Search campaigns or emails..." oninput="renderBulkCampaignsTable()">
+                        <button class="btn-outline-subtle" onclick="loadBulkCampaigns(true)">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <div class="audit-feed-table-wrap">
+                    <table class="audit-table">
+                        <thead>
+                            <tr>
+                                <th>Campaign / Subject</th>
+                                <th style="width: 150px;">Template</th>
+                                <th style="width: 170px;">Delivery Status</th>
+                                <th style="width: 170px;">Dispatched By</th>
+                                <th style="width: 155px;">Date &amp; Time</th>
+                                <th style="width: 150px; text-align: center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bulkCampaignsTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 32px 16px; color: var(--text-faint);">
+                                    No bulk campaigns sent yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
     </main>
 
 
@@ -2415,6 +2892,104 @@
                 <button class="btn-dispatch-primary" id="btnConfirmSend" onclick="executeEmailDispatch()">
                     <span>Confirm &amp; Send Now</span>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Confirm Modal -->
+    <div class="modal-overlay" id="bulkConfirmModal">
+        <div class="confirm-dialog">
+            <div class="dialog-header">
+                <h3>Confirm Bulk Email Campaign</h3>
+                <button class="dialog-close-btn" onclick="closeBulkConfirmModal()">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="confirm-summary-box">
+                    <div class="summary-row">
+                        <span class="summary-label">Recipients:</span>
+                        <span class="summary-val" id="bulkModalCount" style="color: var(--brand-primary); font-weight: 800;">0 recipients</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Campaign:</span>
+                        <span class="summary-val" id="bulkModalCampaignName">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Template:</span>
+                        <span class="summary-val" id="bulkModalTemplate">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Subject:</span>
+                        <span class="summary-val" id="bulkModalSubject">-</span>
+                    </div>
+                    <div class="summary-row" id="bulkModalPromoRow" style="display: none;">
+                        <span class="summary-label">Promo Reward:</span>
+                        <span class="summary-val" id="bulkModalPromo" style="color: #7e22ce; font-weight: 700;">-</span>
+                    </div>
+                </div>
+                <div class="warning-notice">
+                    <span>⚠️</span>
+                    <span>Each recipient will receive an individualized email from <b>info@prox.co.in</b> via Google Workspace SMTP. Delivery status for every recipient will be logged.</span>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="btn-outline-subtle" onclick="closeBulkConfirmModal()">Cancel</button>
+                <button class="btn-dispatch-primary" onclick="executeBulkDispatch()">
+                    <span>🚀 Start Bulk Send</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Campaign Details & Status Modal -->
+    <div class="modal-overlay" id="bulkCampaignDetailsModal">
+        <div class="confirm-dialog" style="max-width: 820px; width: 95%;">
+            <div class="dialog-header">
+                <h3 id="bulkDetailsModalTitle">Campaign Delivery Status &amp; Content</h3>
+                <button class="dialog-close-btn" onclick="closeBulkCampaignDetailsModal()">&times;</button>
+            </div>
+            <div class="dialog-body" style="max-height: 75vh; overflow-y: auto;">
+                <div class="confirm-summary-box" id="bulkDetailsSummaryBox" style="margin-bottom: 1rem;"></div>
+
+                <div class="bulk-modal-tabs">
+                    <button class="pill-filter active" id="bulkModalTabStatus" onclick="switchBulkDetailsTab('status')">📊 Delivery Status (<span id="bulkModalTabStatusCount">0</span>)</button>
+                    <button class="pill-filter" id="bulkModalTabContent" onclick="switchBulkDetailsTab('content')">✉️ What Was Sent</button>
+                </div>
+
+                <!-- Tab 1: Per-recipient status -->
+                <div id="bulkDetailsStatusPane">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
+                        <div style="display: flex; gap: 0.4rem;">
+                            <button class="pill-filter active" id="bulkStatusFilterAll" onclick="filterBulkDetailsResults('all')">All</button>
+                            <button class="pill-filter" id="bulkStatusFilterSent" onclick="filterBulkDetailsResults('sent')">✅ Sent</button>
+                            <button class="pill-filter" id="bulkStatusFilterFailed" onclick="filterBulkDetailsResults('failed')">❌ Failed</button>
+                        </div>
+                        <button class="btn-outline-subtle" id="btnBulkModalRetryFailed" style="display: none;" onclick="retryFailedFromCampaign()">
+                            🔄 Retry Failed Recipients
+                        </button>
+                    </div>
+                    <div class="bulk-queue-wrap" style="max-height: 360px;">
+                        <table class="bulk-queue-table">
+                            <thead>
+                                <tr>
+                                    <th>Email</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th>Details / Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bulkDetailsResultsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Exact Email Content Sent -->
+                <div id="bulkDetailsContentPane" style="display: none;">
+                    <div id="bulkDetailsMetaBox" style="font-size: 0.8rem; margin-bottom: 0.75rem; padding: 0.65rem 0.85rem; background: var(--bg-subtle); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);"></div>
+                    <iframe id="bulkDetailsPreviewIframe" style="width: 100%; height: 420px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: #f1f5f9;"></iframe>
+                </div>
+            </div>
+            <div class="dialog-footer" style="padding: 1rem 1.4rem; display: flex; justify-content: flex-end;">
+                <button class="btn-outline-subtle" onclick="closeBulkCampaignDetailsModal()">Close</button>
             </div>
         </div>
     </div>
@@ -3148,29 +3723,42 @@
             document.getElementById('viewTabComposer')?.classList.toggle('active', view === 'composer');
             document.getElementById('viewTabTemplates')?.classList.toggle('active', view === 'templates');
             document.getElementById('viewTabAudit')?.classList.toggle('active', view === 'audit');
+            document.getElementById('viewTabBulk')?.classList.toggle('active', view === 'bulk');
 
             const composerEls = document.querySelectorAll('.hub-view-composer');
             const templatesSec = document.getElementById('hubViewTemplates');
             const auditSec = document.getElementById('hubViewAudit');
+            const bulkSec = document.getElementById('hubViewBulk');
             const ws = document.getElementById('mainWorkspaceContainer');
 
             if (view === 'composer') {
                 composerEls.forEach(el => el.style.display = '');
                 if (templatesSec) templatesSec.style.display = 'none';
                 if (auditSec) auditSec.style.display = 'none';
+                if (bulkSec) bulkSec.style.display = 'none';
                 if (ws) ws.style.gridTemplateColumns = window.innerWidth > 1180 ? '440px 1fr' : '1fr';
             } else if (view === 'templates') {
                 composerEls.forEach(el => el.style.display = 'none');
                 if (templatesSec) templatesSec.style.display = 'block';
                 if (auditSec) auditSec.style.display = 'none';
+                if (bulkSec) bulkSec.style.display = 'none';
                 if (ws) ws.style.gridTemplateColumns = '1fr';
                 renderTemplatesLibrary();
             } else if (view === 'audit') {
                 composerEls.forEach(el => el.style.display = 'none');
                 if (templatesSec) templatesSec.style.display = 'none';
                 if (auditSec) auditSec.style.display = 'block';
+                if (bulkSec) bulkSec.style.display = 'none';
                 if (ws) ws.style.gridTemplateColumns = '1fr';
                 renderGlobalAuditFeed();
+            } else if (view === 'bulk') {
+                composerEls.forEach(el => el.style.display = 'none');
+                if (templatesSec) templatesSec.style.display = 'none';
+                if (auditSec) auditSec.style.display = 'none';
+                if (bulkSec) bulkSec.style.display = 'block';
+                if (ws) ws.style.gridTemplateColumns = '1fr';
+                syncBulkPreview();
+                loadBulkCampaigns();
             }
         }
 
@@ -3524,7 +4112,14 @@
             renderTemplateCards();
             renderTemplatesLibrary();
             initGlobalAuditFeed();
+            initBulkEmailer();
             initAuth();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialView = urlParams.get('view') || (window.location.hash ? window.location.hash.replace('#', '') : '');
+            if (['composer', 'templates', 'audit', 'bulk'].includes(initialView)) {
+                switchHubView(initialView);
+            }
         });
 
         // Theme Setup
@@ -3959,11 +4554,15 @@
         }
 
         // Generates Full HTML Email matching Google Workspace Pro X production templates
-        function buildFullEmailHtml({ title, message, badgeText, promoCode, ctaLink, ctaText }) {
-            const recipientName = selectedRecipient 
-                ? (selectedRecipient.firstName || selectedRecipient.identity?.fullName || selectedRecipient.fullName || selectedRecipient.name || 'Partner')
-                : 'Customer Name';
-            const recipientEmail = selectedRecipient ? (selectedRecipient.email || selectedRecipient.identity?.email || '') : '';
+        function buildFullEmailHtml({ title, message, badgeText, promoCode, ctaLink, ctaText, recipientNameOverride, recipientEmailOverride, forcePromo }) {
+            const recipientName = recipientNameOverride !== undefined
+                ? recipientNameOverride
+                : (selectedRecipient 
+                    ? (selectedRecipient.firstName || selectedRecipient.identity?.fullName || selectedRecipient.fullName || selectedRecipient.name || 'Partner')
+                    : 'Customer Name');
+            const recipientEmail = recipientEmailOverride !== undefined
+                ? recipientEmailOverride
+                : (selectedRecipient ? (selectedRecipient.email || selectedRecipient.identity?.email || '') : '');
 
             // Replace template variables
             let resolvedMessage = message
@@ -3985,7 +4584,7 @@
                 </div>
             ` : '';
 
-            const promoHtml = (promoCode && currentMode !== 'users') ? `
+            const promoHtml = (promoCode && (forcePromo || currentMode !== 'users')) ? `
                 <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); border: 2px dashed #9333ea; border-radius: 16px; margin: 28px 0; text-align: center; overflow: hidden; box-shadow: 0 4px 16px rgba(147, 51, 234, 0.08);">
                   <tr>
                     <td style="padding: 26px 20px;">
@@ -4421,6 +5020,841 @@
             window._toastTimer = setTimeout(() => {
                 t.style.display = 'none';
             }, 4500);
+        }
+
+        // =========================================================================
+        // 5. BULK EMAILER SUB-PAGE LOGIC
+        // =========================================================================
+        let bulkQueue = []; // [{ email, name, status: 'pending'|'sending'|'sent'|'failed', error: '', sentAt: null }]
+        let bulkPresetKey = 'intro_users';
+        let bulkEditorMode = 'edit'; // 'edit' | 'preview'
+        let bulkIsSending = false;
+        let bulkCancelRequested = false;
+        let bulkCampaignsCache = [];
+        let activeBulkCampaignDetails = null;
+        let activeBulkDetailsFilter = 'all';
+
+        const BULK_LOCAL_STORAGE_KEY = 'prox_bulk_email_campaigns_v1';
+
+        const BULK_PRESETS = {
+            intro_users: {
+                key: 'bulk_intro_users',
+                campaignName: 'Pro X Intro - New Users',
+                badge: 'WELCOME TO PRO X',
+                subject: 'Welcome to Pro X, {{firstName}}! Discover India’s Top Creative Talent 🚀',
+                promo: '',
+                ctaText: 'Explore Pro X →',
+                ctaLink: 'https://prox.co.in',
+                message: `<p style="margin: 0 0 16px 0; font-size: 16px; color: #0f172a;">Hi <b>{{firstName}}</b>,</p>
+<p style="margin: 0 0 16px 0;">Welcome to <b>Pro X</b>! We’re thrilled to introduce you to India’s curated marketplace for verified photographers, filmmakers, designers, editors, and creative professionals.</p>
+<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; margin: 20px 0;">
+  <p style="margin: 0 0 10px 0; font-weight: 700; color: #0f172a; font-size: 14px;">✨ What you can do on Pro X:</p>
+  <ul style="margin: 0; padding-left: 18px; color: #475569; font-size: 14px; line-height: 1.75;">
+    <li><b>Browse Verified Portfolios:</b> Compare real work, ratings, and transparent pricing.</li>
+    <li><b>Book Seamlessly:</b> Hire trusted talent for shoots, branding, events, and digital projects.</li>
+    <li><b>Protected Milestones:</b> Clear deliverables and dedicated support from start to finish.</li>
+  </ul>
+</div>
+<p style="margin: 0 0 12px 0;">Ready to get started? Jump in and explore top-rated talent near you.</p>`
+            },
+            intro_providers: {
+                key: 'bulk_intro_providers',
+                campaignName: 'Pro X Intro - Creative Partners',
+                badge: 'JOIN PRO X NETWORK',
+                subject: 'Grow Your Creative Business on Pro X, {{firstName}}! 📸',
+                promo: 'PROX100',
+                ctaText: 'Create Your Partner Profile →',
+                ctaLink: 'https://prox.co.in/provider/register.html',
+                message: `<p style="margin: 0 0 16px 0; font-size: 16px; color: #0f172a;">Hi <b>{{firstName}}</b>,</p>
+<p style="margin: 0 0 16px 0;">We’d love to welcome you to <b>Pro X</b> — India’s verified partner network connecting talented photographers, studios, designers, and creators directly with high-intent clients.</p>
+<ul style="margin: 0 0 18px 0; padding-left: 20px; color: #475569; font-size: 14px; line-height: 1.75;">
+  <li><b>Zero Cold Pitching:</b> Get discovered by clients actively booking your exact skillset.</li>
+  <li><b>Verified Pro Badge:</b> Stand out with a curated portfolio and client reviews.</li>
+  <li><b>Launch Bonus:</b> Use code <b>{{promoCode}}</b> for 3 months of free Premium Partner access.</li>
+</ul>`
+            },
+            launch_promo: {
+                key: 'bulk_launch_promo',
+                campaignName: 'Pro X VIP Launch Invite',
+                badge: 'EXCLUSIVE INVITE',
+                subject: 'You’re Invited to Pro X — Unlock Your Launch Reward 🎁',
+                promo: 'PROX100',
+                ctaText: 'Claim Your Invite →',
+                ctaLink: 'https://prox.co.in',
+                message: `<p style="margin: 0 0 16px 0; font-size: 16px; color: #0f172a;">Hi <b>{{firstName}}</b>,</p>
+<p style="margin: 0 0 16px 0;">You’re invited to join the <b>Pro X</b> community! Whether you're looking to hire top creative talent or showcase your own services, Pro X makes every collaboration effortless.</p>
+<p style="margin: 0 0 12px 0;">Activate your account today and enjoy our limited-time launch reward below.</p>`
+            },
+            custom: {
+                key: 'bulk_custom',
+                campaignName: 'Custom Bulk Campaign',
+                badge: 'PRO X UPDATE',
+                subject: 'Hello from Pro X, {{firstName}}!',
+                promo: '',
+                ctaText: 'Visit Pro X →',
+                ctaLink: 'https://prox.co.in',
+                message: `<p style="margin: 0 0 16px 0; font-size: 16px; color: #0f172a;">Hi <b>{{firstName}}</b>,</p>
+<p style="margin: 0 0 16px 0;">Write your custom message here...</p>`
+            }
+        };
+
+        function initBulkEmailer() {
+            const dropzone = document.getElementById('bulkDropzone');
+            if (dropzone) {
+                dropzone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    dropzone.classList.add('drag-over');
+                });
+                dropzone.addEventListener('dragleave', () => {
+                    dropzone.classList.remove('drag-over');
+                });
+                dropzone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dropzone.classList.remove('drag-over');
+                    const files = e.dataTransfer?.files;
+                    if (files && files.length > 0) {
+                        readBulkFile(files[0]);
+                    } else {
+                        const text = e.dataTransfer?.getData('text/plain');
+                        if (text) parseAndAddBulkEmails(text);
+                    }
+                });
+            }
+
+            selectBulkPreset('intro_users');
+            renderBulkQueue();
+        }
+
+        function handleBulkFileSelect(event) {
+            const file = event.target.files?.[0];
+            if (file) readBulkFile(file);
+            event.target.value = '';
+        }
+
+        function readBulkFile(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const content = String(e.target?.result || '');
+                parseAndAddBulkEmails(content);
+            };
+            reader.readAsText(file);
+        }
+
+        function addPastedEmailsToQueue() {
+            const textarea = document.getElementById('bulkPasteInput');
+            const raw = textarea?.value || '';
+            if (!raw.trim()) {
+                showToast('Paste or drop at least one email address first.', 'error');
+                return;
+            }
+            const added = parseAndAddBulkEmails(raw);
+            if (added > 0) {
+                textarea.value = '';
+            }
+        }
+
+        function parseAndAddBulkEmails(rawText) {
+            const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+            const existingSet = new Set(bulkQueue.map(item => item.email.toLowerCase()));
+
+            // Split by newlines first, then handle comma/semicolon lists when a line has multiple emails
+            const rawLines = String(rawText || '').split(/\r?\n/);
+            let addedCount = 0;
+            let dupCount = 0;
+            let invalidCount = 0;
+
+            rawLines.forEach(line => {
+                const trimmedLine = line.trim();
+                if (!trimmedLine) return;
+
+                // Check if line is CSV like "email,name" or "name,email"
+                const commaParts = trimmedLine.split(',').map(p => p.trim()).filter(Boolean);
+                const emailsInLine = trimmedLine.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
+
+                if (emailsInLine.length === 1 && commaParts.length === 2 && !trimmedLine.includes('<')) {
+                    // Single CSV row: email,name OR name,email
+                    const email = emailsInLine[0].toLowerCase();
+                    const otherPart = commaParts.find(p => !emailRegex.test(p)) || '';
+                    const cleanName = otherPart.replace(/^["']|["']$/g, '').trim();
+                    if (existingSet.has(email)) {
+                        dupCount++;
+                    } else {
+                        existingSet.add(email);
+                        bulkQueue.push({ email, name: cleanName, status: 'pending', error: '', sentAt: null });
+                        addedCount++;
+                    }
+                    return;
+                }
+
+                // Otherwise split by comma or semicolon (or whitespace if no angle brackets)
+                const tokens = trimmedLine.includes('<')
+                    ? trimmedLine.split(/[,;]+/)
+                    : trimmedLine.split(/[,;\s]+/);
+
+                tokens.forEach(token => {
+                    const t = token.trim();
+                    if (!t) return;
+                    const match = t.match(emailRegex);
+                    if (!match) {
+                        if (t.includes('@')) invalidCount++;
+                        return;
+                    }
+                    const email = match[0].toLowerCase();
+                    let name = '';
+                    const angleMatch = t.match(/^([^<]+)<[^>]+>/);
+                    if (angleMatch) {
+                        name = angleMatch[1].replace(/^["']|["']$/g, '').trim();
+                    }
+                    if (existingSet.has(email)) {
+                        dupCount++;
+                    } else {
+                        existingSet.add(email);
+                        bulkQueue.push({ email, name, status: 'pending', error: '', sentAt: null });
+                        addedCount++;
+                    }
+                });
+            });
+
+            const banner = document.getElementById('bulkParseBanner');
+            if (banner) {
+                banner.style.display = 'block';
+                banner.textContent = `Parsed: +${addedCount} added • ${dupCount} duplicate(s) skipped${invalidCount ? ` • ${invalidCount} invalid` : ''}`;
+            }
+
+            renderBulkQueue();
+            syncBulkPreview();
+            if (addedCount > 0) {
+                showToast(`Added ${addedCount} recipient(s) to Bulk Queue!`, 'success');
+            } else {
+                showToast('No new valid emails found.', 'info');
+            }
+            return addedCount;
+        }
+
+        function importDirectoryToBulk(type) {
+            const source = type === 'providers' ? allProviders : allUsers;
+            if (!source || source.length === 0) {
+                showToast(`No ${type} loaded in directory yet.`, 'error');
+                return;
+            }
+            const existingSet = new Set(bulkQueue.map(item => item.email.toLowerCase()));
+            let added = 0;
+            source.forEach(item => {
+                const email = (item.email || item.identity?.email || '').trim().toLowerCase();
+                if (!email || !email.includes('@') || existingSet.has(email)) return;
+                const name = (item.firstName || item.identity?.fullName || item.fullName || item.name || '').trim();
+                existingSet.add(email);
+                bulkQueue.push({ email, name, status: 'pending', error: '', sentAt: null });
+                added++;
+            });
+            renderBulkQueue();
+            syncBulkPreview();
+            showToast(`Imported ${added} ${type} email(s) into Bulk Queue.`, 'success');
+        }
+
+        function clearBulkQueue() {
+            if (bulkIsSending) {
+                showToast('Stop the active send before clearing the queue.', 'error');
+                return;
+            }
+            bulkQueue = [];
+            const banner = document.getElementById('bulkParseBanner');
+            if (banner) banner.style.display = 'none';
+            const prog = document.getElementById('bulkProgressCard');
+            if (prog) prog.style.display = 'none';
+            renderBulkQueue();
+            syncBulkPreview();
+        }
+
+        function removeBulkRecipient(index) {
+            if (bulkIsSending) return;
+            bulkQueue.splice(index, 1);
+            renderBulkQueue();
+            syncBulkPreview();
+        }
+
+        function updateBulkRecipientName(index, val) {
+            if (bulkQueue[index]) {
+                bulkQueue[index].name = val.trim();
+                syncBulkPreview();
+            }
+        }
+
+        function renderBulkQueue() {
+            const tbody = document.getElementById('bulkQueueTableBody');
+            const badge = document.getElementById('bulkQueueBadge');
+            const tabBadge = document.getElementById('bulkQueueCountBadge');
+            const sendCount = document.getElementById('bulkSendBtnCount');
+
+            if (badge) badge.textContent = `${bulkQueue.length} queued`;
+            if (tabBadge) tabBadge.textContent = bulkQueue.length;
+            if (sendCount) sendCount.textContent = bulkQueue.length;
+
+            if (!tbody) return;
+            if (bulkQueue.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 28px 12px; color: var(--text-faint);">
+                            No emails queued yet. Drop a file or paste emails above.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = bulkQueue.map((r, idx) => {
+                let statusHtml = '<span class="bulk-status-pill bulk-status-pending">⏳ Pending</span>';
+                if (r.status === 'sending') statusHtml = '<span class="bulk-status-pill bulk-status-sending">🔄 Sending</span>';
+                else if (r.status === 'sent') statusHtml = '<span class="bulk-status-pill bulk-status-sent">✅ Sent</span>';
+                else if (r.status === 'failed') statusHtml = `<span class="bulk-status-pill bulk-status-failed" title="${esc(r.error || 'Failed')}">❌ Failed</span>`;
+
+                return `
+                    <tr>
+                        <td style="font-family: var(--font-mono); font-size: 0.72rem; word-break: break-all;">${esc(r.email)}</td>
+                        <td>
+                            <input type="text" class="bulk-name-input" value="${esc(r.name || '')}" placeholder="Optional name" onchange="updateBulkRecipientName(${idx}, this.value)" ${bulkIsSending ? 'disabled' : ''}>
+                        </td>
+                        <td>${statusHtml}</td>
+                        <td style="text-align: center;">
+                            <button onclick="removeBulkRecipient(${idx})" title="Remove" style="background: none; border: none; color: var(--text-faint); cursor: pointer; font-size: 0.95rem;" ${bulkIsSending ? 'disabled' : ''}>&times;</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function selectBulkPreset(presetKey) {
+            const p = BULK_PRESETS[presetKey];
+            if (!p) return;
+            bulkPresetKey = presetKey;
+
+            ['intro_users', 'intro_providers', 'launch_promo', 'custom'].forEach(k => {
+                const btn = document.getElementById('bulkPreset_' + k);
+                if (btn) btn.classList.toggle('active', k === presetKey);
+            });
+
+            document.getElementById('bulkCampaignName').value = p.campaignName;
+            document.getElementById('bulkBadgeInput').value = p.badge;
+            document.getElementById('bulkSubjectInput').value = p.subject;
+            document.getElementById('bulkMessageInput').value = p.message;
+            document.getElementById('bulkPromoInput').value = p.promo;
+            document.getElementById('bulkCtaTextInput').value = p.ctaText;
+            document.getElementById('bulkCtaLinkInput').value = p.ctaLink;
+            syncBulkPreview();
+        }
+
+        function switchBulkEditorMode(mode) {
+            bulkEditorMode = mode;
+            document.getElementById('bulkModeEditBtn')?.classList.toggle('active', mode === 'edit');
+            document.getElementById('bulkModePreviewBtn')?.classList.toggle('active', mode === 'preview');
+            document.getElementById('bulkEditorForm').style.display = mode === 'edit' ? 'block' : 'none';
+            document.getElementById('bulkPreviewPane').style.display = mode === 'preview' ? 'block' : 'none';
+            if (mode === 'preview') syncBulkPreview();
+        }
+
+        function insertBulkVar(token) {
+            const ta = document.getElementById('bulkMessageInput');
+            if (!ta) return;
+            const start = ta.selectionStart || 0;
+            const end = ta.selectionEnd || 0;
+            ta.value = ta.value.slice(0, start) + token + ta.value.slice(end);
+            ta.focus();
+            ta.selectionStart = ta.selectionEnd = start + token.length;
+            syncBulkPreview();
+        }
+
+        function getBulkTemplateValues() {
+            return {
+                campaignName: (document.getElementById('bulkCampaignName')?.value || '').trim() || 'Pro X Bulk Campaign',
+                badgeText: (document.getElementById('bulkBadgeInput')?.value || '').trim(),
+                subject: (document.getElementById('bulkSubjectInput')?.value || '').trim(),
+                message: document.getElementById('bulkMessageInput')?.value || '',
+                promoCode: (document.getElementById('bulkPromoInput')?.value || '').trim(),
+                ctaText: (document.getElementById('bulkCtaTextInput')?.value || '').trim(),
+                ctaLink: (document.getElementById('bulkCtaLinkInput')?.value || '').trim(),
+                fallbackName: (document.getElementById('bulkFallbackName')?.value || '').trim() || 'there'
+            };
+        }
+
+        function syncBulkPreview() {
+            const tpl = getBulkTemplateValues();
+            const sample = bulkQueue[0] || { email: 'newuser@example.com', name: '' };
+            const sampleName = sample.name || tpl.fallbackName;
+
+            const resolvedSubject = tpl.subject
+                .replace(/\{\{firstName\}\}/g, sampleName.split(' ')[0])
+                .replace(/\{\{fullName\}\}/g, sampleName);
+
+            const subjEl = document.getElementById('bulkMockupSubject');
+            if (subjEl) subjEl.textContent = resolvedSubject || '(No Subject)';
+            const metaEl = document.getElementById('bulkPreviewSampleMeta');
+            if (metaEl) metaEl.textContent = `Previewing for ${sample.email}`;
+
+            const iframe = document.getElementById('bulkPreviewIframe');
+            if (iframe) {
+                iframe.srcdoc = buildFullEmailHtml({
+                    title: tpl.subject || 'Subject',
+                    message: tpl.message,
+                    badgeText: tpl.badgeText,
+                    promoCode: tpl.promoCode,
+                    ctaLink: tpl.ctaLink,
+                    ctaText: tpl.ctaText,
+                    recipientNameOverride: sampleName,
+                    recipientEmailOverride: sample.email,
+                    forcePromo: true
+                });
+            }
+        }
+
+        async function sendBulkTestToMe() {
+            if (!currentAdminUser || !currentAdminUser.email) {
+                showToast('Unable to determine authenticated admin email.', 'error');
+                return;
+            }
+            const tpl = getBulkTemplateValues();
+            if (!tpl.subject || !tpl.message.trim()) {
+                showToast('Please enter both a subject and message body.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('btnBulkTestSend');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner-inline"></span> Sending test...`;
+
+            const testSubject = '[TEST BULK] ' + tpl.subject.replace(/\{\{firstName\}\}/g, 'Admin').replace(/\{\{fullName\}\}/g, 'Admin Tester');
+            const fullHtml = buildFullEmailHtml({
+                title: testSubject,
+                message: tpl.message,
+                badgeText: tpl.badgeText,
+                promoCode: tpl.promoCode,
+                ctaLink: tpl.ctaLink,
+                ctaText: tpl.ctaText,
+                recipientNameOverride: 'Admin Tester',
+                recipientEmailOverride: currentAdminUser.email,
+                forcePromo: true
+            });
+
+            try {
+                const sendFn = functions.httpsCallable('sendCustomAdminEmail');
+                await sendFn({
+                    recipientId: currentAdminUser.uid,
+                    recipientType: 'admin_test',
+                    targetEmail: currentAdminUser.email,
+                    targetName: 'Admin Tester',
+                    subject: testSubject,
+                    htmlBody: fullHtml,
+                    templateKey: BULK_PRESETS[bulkPresetKey]?.key || 'bulk_custom',
+                    badgeText: tpl.badgeText || null,
+                    promoCode: tpl.promoCode || null,
+                    adminNotes: `Bulk Emailer Test: ${tpl.campaignName}`
+                });
+                showToast(`✅ Bulk test email sent to ${currentAdminUser.email}!`, 'success');
+            } catch (err) {
+                console.error('Bulk test send error:', err);
+                showToast(`❌ Test failed: ${err.message}`, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span>🧪</span> Send Test to Me`;
+            }
+        }
+
+        function openBulkConfirmModal() {
+            if (bulkIsSending) {
+                showToast('A bulk send is already in progress.', 'info');
+                return;
+            }
+            if (bulkQueue.length === 0) {
+                showToast('Drop or paste at least one email address first.', 'error');
+                return;
+            }
+            const tpl = getBulkTemplateValues();
+            if (!tpl.subject || !tpl.message.trim()) {
+                showToast('Subject and message body are required.', 'error');
+                return;
+            }
+
+            document.getElementById('bulkModalCount').textContent = `${bulkQueue.length} recipient(s)`;
+            document.getElementById('bulkModalCampaignName').textContent = tpl.campaignName;
+            document.getElementById('bulkModalTemplate').textContent = BULK_PRESETS[bulkPresetKey]?.key || 'bulk_custom';
+            document.getElementById('bulkModalSubject').textContent = tpl.subject;
+
+            const promoRow = document.getElementById('bulkModalPromoRow');
+            if (tpl.promoCode) {
+                promoRow.style.display = 'flex';
+                document.getElementById('bulkModalPromo').textContent = tpl.promoCode;
+            } else {
+                promoRow.style.display = 'none';
+            }
+
+            document.getElementById('bulkConfirmModal').classList.add('active');
+        }
+
+        function closeBulkConfirmModal() {
+            document.getElementById('bulkConfirmModal').classList.remove('active');
+        }
+
+        function cancelBulkDispatch() {
+            bulkCancelRequested = true;
+            showToast('Stopping after current email...', 'info');
+        }
+
+        async function executeBulkDispatch(onlyFailed = false) {
+            closeBulkConfirmModal();
+            if (bulkIsSending || bulkQueue.length === 0) return;
+
+            const tpl = getBulkTemplateValues();
+            const templateKey = BULK_PRESETS[bulkPresetKey]?.key || 'bulk_custom';
+            const sendFn = functions.httpsCallable('sendCustomAdminEmail');
+
+            bulkIsSending = true;
+            bulkCancelRequested = false;
+
+            const targets = bulkQueue.filter(r => onlyFailed ? r.status === 'failed' : true);
+            if (!onlyFailed) {
+                bulkQueue.forEach(r => { r.status = 'pending'; r.error = ''; r.sentAt = null; });
+            }
+
+            const progCard = document.getElementById('bulkProgressCard');
+            const progTitle = document.getElementById('bulkProgressTitle');
+            const progSub = document.getElementById('bulkProgressSubtitle');
+            const progFill = document.getElementById('bulkProgressBarFill');
+            const btnCancel = document.getElementById('btnBulkCancel');
+            const btnRetry = document.getElementById('btnBulkRetryFailed');
+            const btnSendAll = document.getElementById('btnBulkSendAll');
+
+            progCard.style.display = 'block';
+            btnCancel.style.display = 'inline-flex';
+            btnRetry.style.display = 'none';
+            btnSendAll.disabled = true;
+
+            let processed = 0;
+            for (let i = 0; i < targets.length; i++) {
+                if (bulkCancelRequested) break;
+                const rec = targets[i];
+                rec.status = 'sending';
+                renderBulkQueue();
+
+                const recipientName = rec.name || tpl.fallbackName;
+                const resolvedSubject = tpl.subject
+                    .replace(/\{\{firstName\}\}/g, recipientName.split(' ')[0])
+                    .replace(/\{\{fullName\}\}/g, recipientName);
+
+                const fullHtml = buildFullEmailHtml({
+                    title: tpl.subject,
+                    message: tpl.message,
+                    badgeText: tpl.badgeText,
+                    promoCode: tpl.promoCode,
+                    ctaLink: tpl.ctaLink,
+                    ctaText: tpl.ctaText,
+                    recipientNameOverride: recipientName,
+                    recipientEmailOverride: rec.email,
+                    forcePromo: true
+                });
+
+                progTitle.textContent = `Sending ${i + 1} of ${targets.length}...`;
+                progSub.textContent = `Delivering to ${rec.email}`;
+
+                try {
+                    await sendFn({
+                        recipientId: 'bulk_' + rec.email.replace(/[^a-zA-Z0-9]/g, '_').slice(0, 40),
+                        recipientType: 'user',
+                        targetEmail: rec.email,
+                        targetName: recipientName,
+                        subject: resolvedSubject,
+                        htmlBody: fullHtml,
+                        templateKey: templateKey,
+                        badgeText: tpl.badgeText || null,
+                        promoCode: tpl.promoCode || null,
+                        adminNotes: `Bulk Campaign: ${tpl.campaignName}`
+                    });
+                    rec.status = 'sent';
+                    rec.error = '';
+                    rec.sentAt = new Date().toISOString();
+                } catch (err) {
+                    console.error(`Bulk send failed for ${rec.email}:`, err);
+                    rec.status = 'failed';
+                    rec.error = err?.message || 'Unknown error';
+                    rec.sentAt = new Date().toISOString();
+                }
+
+                processed++;
+                const sentCount = bulkQueue.filter(r => r.status === 'sent').length;
+                const failedCount = bulkQueue.filter(r => r.status === 'failed').length;
+                document.getElementById('bulkProgSentPill').textContent = `✅ ${sentCount} Sent`;
+                document.getElementById('bulkProgFailedPill').textContent = `❌ ${failedCount} Failed`;
+                progFill.style.width = `${Math.round((processed / targets.length) * 100)}%`;
+                renderBulkQueue();
+
+                if (i < targets.length - 1 && !bulkCancelRequested) {
+                    await new Promise(res => setTimeout(res, 220));
+                }
+            }
+
+            bulkIsSending = false;
+            btnCancel.style.display = 'none';
+            btnSendAll.disabled = false;
+
+            const finalSent = bulkQueue.filter(r => r.status === 'sent').length;
+            const finalFailed = bulkQueue.filter(r => r.status === 'failed').length;
+            progTitle.textContent = bulkCancelRequested ? 'Bulk Dispatch Stopped' : 'Bulk Dispatch Complete';
+            progSub.textContent = `${finalSent} sent, ${finalFailed} failed out of ${bulkQueue.length} recipient(s).`;
+            if (finalFailed > 0) btnRetry.style.display = 'inline-flex';
+
+            const campaignRecord = {
+                id: 'camp_' + Date.now(),
+                campaignName: tpl.campaignName,
+                templateKey: templateKey,
+                subject: tpl.subject,
+                badgeText: tpl.badgeText || '',
+                promoCode: tpl.promoCode || '',
+                ctaText: tpl.ctaText || '',
+                ctaLink: tpl.ctaLink || '',
+                messageBody: tpl.message,
+                fallbackName: tpl.fallbackName,
+                totalCount: bulkQueue.length,
+                sentCount: finalSent,
+                failedCount: finalFailed,
+                sentByEmail: currentAdminUser?.email || 'Admin',
+                sentByUid: currentAdminUser?.uid || '',
+                createdAt: new Date().toISOString(),
+                results: bulkQueue.map(r => ({
+                    email: r.email,
+                    name: r.name || '',
+                    status: r.status,
+                    error: r.error || '',
+                    sentAt: r.sentAt || new Date().toISOString()
+                }))
+            };
+
+            await saveBulkCampaign(campaignRecord);
+            await loadBulkCampaigns();
+            showToast(`Bulk send finished: ${finalSent} sent, ${finalFailed} failed.`, finalFailed > 0 ? 'info' : 'success');
+        }
+
+        function retryFailedInQueue() {
+            executeBulkDispatch(true);
+        }
+
+        async function saveBulkCampaign(campaign) {
+            // Save to localStorage immediately as reliable backup
+            try {
+                const local = JSON.parse(localStorage.getItem(BULK_LOCAL_STORAGE_KEY) || '[]');
+                local.unshift(campaign);
+                localStorage.setItem(BULK_LOCAL_STORAGE_KEY, JSON.stringify(local.slice(0, 50)));
+            } catch (e) {
+                console.warn('localStorage save failed:', e);
+            }
+
+            // Persist to Firestore bulk_email_campaigns
+            try {
+                await db.collection('bulk_email_campaigns').doc(campaign.id).set({
+                    ...campaign,
+                    createdAtTs: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            } catch (err) {
+                console.warn('Firestore bulk_email_campaigns save warning (using local fallback):', err);
+            }
+        }
+
+        async function loadBulkCampaigns(showRefreshToast = false) {
+            let remoteCampaigns = [];
+            try {
+                const snap = await db.collection('bulk_email_campaigns')
+                    .orderBy('createdAt', 'desc')
+                    .limit(50)
+                    .get();
+                remoteCampaigns = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            } catch (err) {
+                console.warn('Could not load Firestore bulk_email_campaigns:', err);
+            }
+
+            let localCampaigns = [];
+            try {
+                localCampaigns = JSON.parse(localStorage.getItem(BULK_LOCAL_STORAGE_KEY) || '[]');
+            } catch (e) {
+                localCampaigns = [];
+            }
+
+            // Merge by id, preferring Firestore copy
+            const byId = new Map();
+            localCampaigns.forEach(c => byId.set(c.id, c));
+            remoteCampaigns.forEach(c => byId.set(c.id, c));
+
+            bulkCampaignsCache = Array.from(byId.values()).sort((a, b) => {
+                return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+            });
+
+            renderBulkCampaignsTable();
+            if (showRefreshToast) showToast('Bulk campaign history refreshed!', 'info');
+        }
+
+        function renderBulkCampaignsTable() {
+            const tbody = document.getElementById('bulkCampaignsTableBody');
+            if (!tbody) return;
+
+            const q = (document.getElementById('bulkHistorySearch')?.value || '').toLowerCase().trim();
+            let list = bulkCampaignsCache;
+            if (q) {
+                list = list.filter(c =>
+                    (c.campaignName || '').toLowerCase().includes(q) ||
+                    (c.subject || '').toLowerCase().includes(q) ||
+                    (c.sentByEmail || '').toLowerCase().includes(q) ||
+                    (c.results || []).some(r => (r.email || '').toLowerCase().includes(q))
+                );
+            }
+
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 32px 16px; color: var(--text-faint);">
+                            No bulk campaigns found.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = list.map(c => {
+                const dateObj = c.createdAt ? new Date(c.createdAt) : null;
+                const dateStr = dateObj ? dateObj.toLocaleString('en-IN') : 'Recently';
+                const sent = c.sentCount ?? 0;
+                const failed = c.failedCount ?? 0;
+                const total = c.totalCount ?? (c.results?.length || 0);
+
+                const statusHtml = failed === 0
+                    ? `<span class="bulk-status-pill bulk-status-sent">✅ ${sent}/${total} Sent</span>`
+                    : `<span class="bulk-status-pill bulk-status-failed">⚠️ ${sent} Sent • ${failed} Failed</span>`;
+
+                return `
+                    <tr>
+                        <td>
+                            <b>${esc(c.campaignName || 'Bulk Campaign')}</b><br>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">${esc(c.subject || '')}</span>
+                        </td>
+                        <td><span class="badge-template-key">${esc(c.templateKey || 'bulk_custom')}</span></td>
+                        <td>${statusHtml}</td>
+                        <td style="font-size: 0.76rem; color: var(--text-muted);">${esc(c.sentByEmail || 'Admin')}</td>
+                        <td style="font-size: 0.75rem; color: var(--text-muted);">${esc(dateStr)}</td>
+                        <td style="text-align: center;">
+                            <button class="btn-outline-subtle" style="padding: 4px 10px; font-size: 0.74rem;" onclick="openBulkCampaignDetails('${esc(c.id)}')">
+                                📋 Status &amp; Content
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openBulkCampaignDetails(campaignId) {
+            const c = bulkCampaignsCache.find(item => item.id === campaignId);
+            if (!c) return;
+            activeBulkCampaignDetails = c;
+            activeBulkDetailsFilter = 'all';
+
+            document.getElementById('bulkDetailsModalTitle').textContent = c.campaignName || 'Campaign Delivery Status';
+            const dateStr = c.createdAt ? new Date(c.createdAt).toLocaleString('en-IN') : 'Recently';
+            document.getElementById('bulkDetailsSummaryBox').innerHTML = `
+                <div class="summary-row"><span class="summary-label">Subject:</span><span class="summary-val"><b>${esc(c.subject)}</b></span></div>
+                <div class="summary-row"><span class="summary-label">Template:</span><span class="summary-val"><span class="badge-template-key">${esc(c.templateKey)}</span></span></div>
+                <div class="summary-row"><span class="summary-label">Summary:</span><span class="summary-val">✅ ${c.sentCount ?? 0} Sent &bull; ❌ ${c.failedCount ?? 0} Failed &bull; Total ${c.totalCount ?? 0}</span></div>
+                <div class="summary-row"><span class="summary-label">Dispatched:</span><span class="summary-val">${esc(c.sentByEmail || 'Admin')} at ${esc(dateStr)}</span></div>
+            `;
+
+            document.getElementById('bulkModalTabStatusCount').textContent = (c.results || []).length;
+            const retryBtn = document.getElementById('btnBulkModalRetryFailed');
+            if (retryBtn) retryBtn.style.display = (c.failedCount || 0) > 0 ? 'inline-flex' : 'none';
+
+            switchBulkDetailsTab('status');
+            filterBulkDetailsResults('all');
+
+            // Render "What Was Sent" preview
+            document.getElementById('bulkDetailsMetaBox').innerHTML = `
+                <div><b>Subject:</b> ${esc(c.subject)}</div>
+                ${c.badgeText ? `<div><b>Badge:</b> ${esc(c.badgeText)}</div>` : ''}
+                ${c.promoCode ? `<div><b>Promo Code:</b> ${esc(c.promoCode)}</div>` : ''}
+                ${c.ctaText ? `<div><b>CTA:</b> ${esc(c.ctaText)} (${esc(c.ctaLink)})</div>` : ''}
+            `;
+            document.getElementById('bulkDetailsPreviewIframe').srcdoc = buildFullEmailHtml({
+                title: c.subject || '',
+                message: c.messageBody || '',
+                badgeText: c.badgeText || '',
+                promoCode: c.promoCode || '',
+                ctaLink: c.ctaLink || '',
+                ctaText: c.ctaText || '',
+                recipientNameOverride: c.fallbackName || 'there',
+                recipientEmailOverride: 'recipient@example.com',
+                forcePromo: true
+            });
+
+            document.getElementById('bulkCampaignDetailsModal').classList.add('active');
+        }
+
+        function closeBulkCampaignDetailsModal() {
+            document.getElementById('bulkCampaignDetailsModal').classList.remove('active');
+        }
+
+        function switchBulkDetailsTab(tab) {
+            document.getElementById('bulkModalTabStatus')?.classList.toggle('active', tab === 'status');
+            document.getElementById('bulkModalTabContent')?.classList.toggle('active', tab === 'content');
+            document.getElementById('bulkDetailsStatusPane').style.display = tab === 'status' ? 'block' : 'none';
+            document.getElementById('bulkDetailsContentPane').style.display = tab === 'content' ? 'block' : 'none';
+        }
+
+        function filterBulkDetailsResults(filter) {
+            activeBulkDetailsFilter = filter;
+            ['All', 'Sent', 'Failed'].forEach(f => {
+                document.getElementById('bulkStatusFilter' + f)?.classList.toggle('active', f.toLowerCase() === filter);
+            });
+
+            const tbody = document.getElementById('bulkDetailsResultsBody');
+            if (!tbody || !activeBulkCampaignDetails) return;
+
+            let rows = activeBulkCampaignDetails.results || [];
+            if (filter !== 'all') rows = rows.filter(r => r.status === filter);
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:24px; color:var(--text-faint);">No recipients match this filter.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(r => {
+                const pill = r.status === 'sent'
+                    ? '<span class="bulk-status-pill bulk-status-sent">✅ Sent</span>'
+                    : '<span class="bulk-status-pill bulk-status-failed">❌ Failed</span>';
+                const detail = r.status === 'failed'
+                    ? `<span style="color: var(--danger-text); font-size: 0.72rem;">${esc(r.error || 'Dispatch error')}</span>`
+                    : `<span style="color: var(--text-muted); font-size: 0.72rem;">${r.sentAt ? esc(new Date(r.sentAt).toLocaleString('en-IN')) : 'Delivered'}</span>`;
+
+                return `
+                    <tr>
+                        <td style="font-family: var(--font-mono); font-size: 0.73rem;">${esc(r.email)}</td>
+                        <td>${esc(r.name || '-')}</td>
+                        <td>${pill}</td>
+                        <td>${detail}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function retryFailedFromCampaign() {
+            if (!activeBulkCampaignDetails) return;
+            const failedRows = (activeBulkCampaignDetails.results || []).filter(r => r.status === 'failed');
+            if (failedRows.length === 0) return;
+
+            bulkQueue = failedRows.map(r => ({ email: r.email, name: r.name || '', status: 'pending', error: '', sentAt: null }));
+            document.getElementById('bulkCampaignName').value = (activeBulkCampaignDetails.campaignName || 'Bulk Campaign') + ' (Retry)';
+            document.getElementById('bulkBadgeInput').value = activeBulkCampaignDetails.badgeText || '';
+            document.getElementById('bulkSubjectInput').value = activeBulkCampaignDetails.subject || '';
+            document.getElementById('bulkMessageInput').value = activeBulkCampaignDetails.messageBody || '';
+            document.getElementById('bulkPromoInput').value = activeBulkCampaignDetails.promoCode || '';
+            document.getElementById('bulkCtaTextInput').value = activeBulkCampaignDetails.ctaText || '';
+            document.getElementById('bulkCtaLinkInput').value = activeBulkCampaignDetails.ctaLink || '';
+            document.getElementById('bulkFallbackName').value = activeBulkCampaignDetails.fallbackName || 'there';
+
+            closeBulkCampaignDetailsModal();
+            renderBulkQueue();
+            syncBulkPreview();
+            showToast(`Loaded ${bulkQueue.length} failed recipient(s) into queue for retry.`, 'info');
         }
     </script>
 </body>

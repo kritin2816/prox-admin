@@ -2428,6 +2428,14 @@
                     <div class="label" style="color: #ef4444; font-weight: 700;">Flagged Re-Logins</div>
                     <div class="value" id="stat-flagged-logins" style="color: #ef4444;">0</div>
                 </div>
+                <div class="stat-card" id="stat-card-referral"
+                    style="cursor: pointer; background: rgba(102, 126, 234, 0.06); border: 1px solid rgba(102, 126, 234, 0.25);"
+                    onclick="dashboard.showReferralModal()"
+                    title="Click to view How Did You Find Us / Referral breakdown">
+                    <div class="label" style="color: var(--accent-primary); font-weight: 700;">How Did You Find Us / Referral</div>
+                    <div class="value" id="stat-referral-count" style="color: var(--accent-primary);">0</div>
+                    <div id="stat-referral-top" style="font-size: 12px; color: var(--text-secondary); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Click to view breakdown</div>
+                </div>
             </div>
 
             <!-- Controls -->
@@ -2865,6 +2873,22 @@
                     onclick="dashboard.closeModal('subscription-modal')">Cancel</button>
                 <button type="button" class="action-btn success" onclick="dashboard.saveSubscriptionChanges()">Save
                     Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- How Did You Find Us / Referral Breakdown Modal -->
+    <div id="referral-modal" class="modal">
+        <div class="modal-content" style="max-width: 920px;">
+            <div class="modal-header">
+                <h2>📣 How Did You Find Us / Referral</h2>
+                <button class="close-btn" onclick="dashboard.closeModal('referral-modal')">&times;</button>
+            </div>
+            <div class="modal-body" id="referral-modal-body">
+                <!-- Populated by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn primary" onclick="dashboard.closeModal('referral-modal')">Close</button>
             </div>
         </div>
     </div>
@@ -3327,6 +3351,19 @@
                 }
             }
 
+            getReferralInfo(provider) {
+                const data = provider._fullData || {};
+                const rawSource = data.howDidYouFindUs || data.referralSource || data.source || data.leadSource || '';
+                const source = String(rawSource).trim();
+                const referralCode = data.referralCode ? String(data.referralCode).trim() : '';
+                return {
+                    source: source || null,
+                    referralCode: referralCode || null,
+                    hasAny: Boolean(source || referralCode),
+                    display: source || (referralCode ? `Code: ${referralCode}` : 'Not Specified')
+                };
+            }
+
             async updateStats() {
                 const total = this.providers.length;
                 const pending = this.providers.filter(p => p.approvalStatus === 'pending').length;
@@ -3341,6 +3378,38 @@
                 if (document.getElementById('stat-approved')) document.getElementById('stat-approved').textContent = approved;
                 if (document.getElementById('stat-needs-changes')) document.getElementById('stat-needs-changes').textContent = needsChanges;
                 if (document.getElementById('stat-rejected')) document.getElementById('stat-rejected').textContent = rejected;
+
+                // Referral / How Did You Find Us stats
+                let referralCount = 0;
+                const sourceCounts = new Map();
+                this.providers.forEach(p => {
+                    const info = this.getReferralInfo(p);
+                    if (info.hasAny) {
+                        referralCount++;
+                        const key = info.source || `Code: ${info.referralCode}`;
+                        sourceCounts.set(key, (sourceCounts.get(key) || 0) + 1);
+                    }
+                });
+
+                const referralCountEl = document.getElementById('stat-referral-count');
+                if (referralCountEl) referralCountEl.textContent = referralCount;
+
+                const referralTopEl = document.getElementById('stat-referral-top');
+                if (referralTopEl) {
+                    if (sourceCounts.size === 0) {
+                        referralTopEl.textContent = 'No referrals recorded yet';
+                    } else {
+                        let topSource = '';
+                        let topCount = 0;
+                        sourceCounts.forEach((cnt, src) => {
+                            if (cnt > topCount) {
+                                topCount = cnt;
+                                topSource = src;
+                            }
+                        });
+                        referralTopEl.textContent = `Top: ${topSource} (${topCount}) · View all`;
+                    }
+                }
 
                 try {
                     const deletedSnap = await db.collection('deleted_providers').get();
@@ -3382,12 +3451,15 @@
                 }
 
                 if (this.searchTerm) {
-                    filtered = filtered.filter(p =>
-                        p.name.toLowerCase().includes(this.searchTerm) ||
-                        p.email.toLowerCase().includes(this.searchTerm) ||
-                        p.city.toLowerCase().includes(this.searchTerm) ||
-                        p.primaryDomain.toLowerCase().includes(this.searchTerm)
-                    );
+                    filtered = filtered.filter(p => {
+                        const refInfo = this.getReferralInfo(p);
+                        return (p.name || '').toLowerCase().includes(this.searchTerm) ||
+                            (p.email || '').toLowerCase().includes(this.searchTerm) ||
+                            (p.city || '').toLowerCase().includes(this.searchTerm) ||
+                            (p.primaryDomain || '').toLowerCase().includes(this.searchTerm) ||
+                            (refInfo.source || '').toLowerCase().includes(this.searchTerm) ||
+                            (refInfo.referralCode || '').toLowerCase().includes(this.searchTerm);
+                    });
                 }
 
                 return filtered;
@@ -4645,6 +4717,143 @@
                     console.error('Error saving subscription:', err);
                     alert('Error saving subscription changes. Please try again.');
                 }
+            }
+
+            showReferralModal(selectedSource = 'all') {
+                const modal = document.getElementById('referral-modal');
+                if (!modal) return;
+                this.renderReferralModalContent(selectedSource);
+                modal.style.display = 'flex';
+            }
+
+            renderReferralModalContent(selectedSource = 'all') {
+                const body = document.getElementById('referral-modal-body');
+                if (!body) return;
+
+                const total = this.providers.length;
+                const sourceCounts = new Map();
+                let withReferral = 0;
+                let notSpecified = 0;
+
+                this.providers.forEach(p => {
+                    const info = this.getReferralInfo(p);
+                    if (info.hasAny) {
+                        withReferral++;
+                        const key = info.source || `Code: ${info.referralCode}`;
+                        sourceCounts.set(key, (sourceCounts.get(key) || 0) + 1);
+                    } else {
+                        notSpecified++;
+                    }
+                });
+
+                const sortedSources = Array.from(sourceCounts.entries()).sort((a, b) => b[1] - a[1]);
+
+                const filteredProviders = this.providers.filter(p => {
+                    const info = this.getReferralInfo(p);
+                    if (selectedSource === 'all') return true;
+                    if (selectedSource === '__none__') return !info.hasAny;
+                    const key = info.source || (info.referralCode ? `Code: ${info.referralCode}` : '');
+                    return key === selectedSource;
+                });
+
+                const summaryHtml = `
+                    <div class="info-grid" style="margin-bottom: 20px;">
+                        <div class="info-item">
+                            <label>Total Providers</label>
+                            <value style="font-size: 20px; font-weight: 700;">${total}</value>
+                        </div>
+                        <div class="info-item">
+                            <label>With Source / Referral</label>
+                            <value style="font-size: 20px; font-weight: 700; color: var(--accent-primary);">${withReferral}</value>
+                        </div>
+                        <div class="info-item">
+                            <label>Not Specified</label>
+                            <value style="font-size: 20px; font-weight: 700; color: var(--text-tertiary);">${notSpecified}</value>
+                        </div>
+                        <div class="info-item">
+                            <label>Unique Sources</label>
+                            <value style="font-size: 20px; font-weight: 700;">${sortedSources.length}</value>
+                        </div>
+                    </div>
+                `;
+
+                const pillsHtml = `
+                    <div style="margin-bottom: 18px;">
+                        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-tertiary); margin-bottom: 10px;">
+                            Filter by Source
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <button type="button" class="filter-btn ${selectedSource === 'all' ? 'active' : ''}"
+                                onclick="dashboard.renderReferralModalContent('all')">
+                                All (${total})
+                            </button>
+                            ${sortedSources.map(([src, count]) => {
+                                const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                                const isActive = selectedSource === src;
+                                const escapedAttr = escapeHtml(src).replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+                                return `
+                                    <button type="button" class="filter-btn ${isActive ? 'active' : ''}"
+                                        onclick="dashboard.renderReferralModalContent('${escapedAttr}')">
+                                        ${escapeHtml(src)} (${count} · ${pct}%)
+                                    </button>
+                                `;
+                            }).join('')}
+                            <button type="button" class="filter-btn ${selectedSource === '__none__' ? 'active' : ''}"
+                                onclick="dashboard.renderReferralModalContent('__none__')">
+                                Not Specified (${notSpecified})
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                const rowsHtml = filteredProviders.length === 0
+                    ? `<div style="padding: 24px; text-align: center; color: var(--text-tertiary);">No providers match this referral filter.</div>`
+                    : `
+                        <div class="table-container" style="max-height: 380px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 10px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Provider</th>
+                                        <th>Email</th>
+                                        <th>How Did You Find Us / Referral</th>
+                                        <th>Referral Code</th>
+                                        <th>Joined</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${filteredProviders.map(p => {
+                                        const info = this.getReferralInfo(p);
+                                        return `
+                                            <tr>
+                                                <td style="font-weight: 600;">${escapeHtml(p.name || '—')}</td>
+                                                <td>${escapeHtml(p.email || '—')}</td>
+                                                <td>
+                                                    ${info.source
+                                                        ? `<span class="chip chip-info">${escapeHtml(info.source)}</span>`
+                                                        : `<span style="color: var(--text-tertiary);">—</span>`}
+                                                </td>
+                                                <td>
+                                                    ${info.referralCode
+                                                        ? `<span style="font-weight: 700; color: var(--accent-primary);">${escapeHtml(info.referralCode)}</span>`
+                                                        : `<span style="color: var(--text-tertiary);">—</span>`}
+                                                </td>
+                                                <td>${this.formatDate(p.createdAt)}</td>
+                                                <td>
+                                                    <button type="button" class="action-btn primary"
+                                                        onclick="dashboard.closeModal('referral-modal'); dashboard.showProviderModal(dashboard.providers.find(x => x.id === '${p.id}'))">
+                                                        View
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+
+                body.innerHTML = summaryHtml + pillsHtml + rowsHtml;
             }
 
             async handleLogout() {
